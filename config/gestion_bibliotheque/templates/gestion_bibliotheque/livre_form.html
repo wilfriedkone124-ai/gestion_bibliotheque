@@ -12,6 +12,14 @@
 <form method="post" class="card card-body">
     {% csrf_token %}
     {{ form.non_field_errors }}
+
+    {% if aucune_categorie %}
+        <div class="alert alert-warning">
+            Aucune catégorie n'est encore créée.
+            <a href="{% url 'admin:gestion_bibliotheque_categorie_add' %}">Créer une catégorie</a>
+            avant d'ajouter un livre.
+        </div>
+    {% endif %}
     
     {% for field in form %}
         <div class="mb-3">
